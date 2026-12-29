@@ -1,23 +1,28 @@
 name: Build Mod
 on: [push]
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
+      
       - name: Unzip Source
         run: unzip source.zip
+
       - name: Setup Java
-        uses: actions/setup-java@v3
+        uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Build with Gradle
-        run: |
-          # We need to create a simple gradlew wrapper since you don't have one
-          gradle wrapper --gradle-version 8.0.1
-          ./gradlew build
+
+      - name: Create Gradle Wrapper
+        run: gradle wrapper --gradle-version 8.0.1
+
+      - name: Build
+        run: ./gradlew build
+
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
